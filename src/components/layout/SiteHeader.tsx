@@ -45,7 +45,7 @@ export function SiteHeader() {
       <Container>
         <div className={styles.inner}>
           <Link to="/" className={styles.wordmark}>
-            pm-portfolio
+            PM
           </Link>
 
           <nav className={styles.desktopNav} aria-label="Primary">

@@ -8,7 +8,7 @@ export function SiteFooter() {
       <Divider tone="subtle" />
       <Container>
         <div className={styles.inner}>
-          <p className={styles.identity}>pm-portfolio</p>
+          <p className={styles.identity}>PM</p>
           <p className={styles.note}>Personal engineering publication</p>
         </div>
       </Container>

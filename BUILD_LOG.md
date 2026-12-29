@@ -143,4 +143,40 @@ Date: 2026-12-29
 ### Next Stage
 **Stage 4 — Index homepage**
 
+## Stage 4 — Index Homepage (Complete)
+
+Date: 2026-12-29
+
+### Files Created or Modified
+- Created: `src/data/indexContent.ts`
+- Created: `src/pages/IndexPage.module.css`
+- Modified: `src/pages/IndexPage.tsx`
+
+### Homepage Sections Implemented
+- **Editorial Hero:** Top metadata rule (`01 Index`, `B.E. Computer Engineering · Mumbai, India`), asymmetric 7/5 desktop grid with `Pratham Mishra`, Fraunces display headline with selective italic emphasis, grounded first-person summary, primary `Explore Builds` CTA, secondary internal `TextLink` CTAs (`Instruments`, `Trajectory`, `Credentials`), and verified external profile links (`GitHub`, `LinkedIn`, `Codolio`).
+- **Selected Metadata Band:** Deliberate forest-green (`--surface-inverse`) 4-column strip showing verified values from `data.json` (`B.E. Computer Engineering` / June 2028, `9.23 / 10 CGPA`, `10 projects` / `2 roles · 3 certifications`, `Mumbai, India` / seeking Data Science & ML internships).
+- **Focus Areas:** Typography-led hairline-ruled register mirroring the exact 4 `skills` categories from `data.json` without badges, logos, or proficiency claims, linking to `/instruments`.
+- **Explore Directory:** Quiet 4-column hairline-divided row linking to `Instruments`, `Builds`, `Trajectory`, and `Credentials`.
+
+### `data.json` Fields Used
+- `identity.name`, `identity.summary`, `identity.location`, `identity.links.github`, `identity.links.linkedin`, `identity.links.codolio`
+- `education.institution`, `education.degree`, `education.cgpa`, `education.expectedGraduation`
+- `skills` (all 4 category names and item lists)
+- Verified record counts: `projects.length` (`10`), `experience.length` (`2`), `certifications.length` (`3`)
+- `data.json` was not modified; `identity.email` and `identity.phone` were intentionally omitted (no Contact section).
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.80 kB, `dist/assets/index-DsJelz7S.css` 20.23 kB, `dist/assets/index-JZbzasWw.js` 273.55 kB, built in 1.34s).
+
+### Responsive Checks & Known Gaps
+- Responsive grid rules implemented for single-column mobile (`320px`, `390px`), 2-column tablet (`768px`), and 12-column-equivalent asymmetric desktop (`1024px`, `1440px`) layouts inside the existing `overflow-x: clip` shell.
+- Interactive headless browser screenshot/click verification was not run in this environment; code-level responsive, semantic, and build checks passed.
+- Footer still reflects the Stage 3 minimal shell (`data.json` verified links are surfaced in the Index hero).
+
+### Next Stage
+**Stage 5 — Instruments**
+
+
 
