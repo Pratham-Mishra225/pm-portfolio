@@ -1,0 +1,120 @@
+/* Shared two-column editorial Prev / Next navigation */
+
+.section {
+  padding-bottom: var(--section-space);
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: var(--border-width) solid #d8d5cc;
+  border-bottom: var(--border-width) solid #d8d5cc;
+  background-color: var(--bg);
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  padding-inline: 0;
+  color: var(--text-primary);
+  transition: var(--transition-color);
+}
+
+.link:hover {
+  background-color: var(--interactive-hover-bg);
+}
+
+.nextLink {
+  border-top: var(--border-width) solid #d8d5cc;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nextMetaRow {
+  justify-content: space-between;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-wider);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.prevLink:hover .arrow {
+  color: var(--accent);
+  transform: translateX(-3px);
+}
+
+.nextLink:hover .arrow {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-subheading);
+  font-weight: 400;
+  line-height: var(--leading-snug);
+  color: var(--text-primary);
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+  max-width: 40ch;
+}
+
+@media (min-width: 768px) {
+  .twoColumn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .twoColumn .prevLink {
+    padding-right: var(--space-6);
+    border-right: var(--border-width) solid #d8d5cc;
+  }
+
+  .twoColumn .nextLink {
+    padding-left: var(--space-6);
+    border-top: 0;
+  }
+
+  .twoColumn .nextLink,
+  .twoColumn .nextMetaRow,
+  .twoColumn .nextBody {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .twoColumn .nextMetaRow {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .singleColumn .prevLink {
+    max-width: 36rem;
+  }
+}

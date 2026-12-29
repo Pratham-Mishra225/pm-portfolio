@@ -5,7 +5,6 @@ import { SectionLabel } from '../components/ui/SectionLabel';
 import { TextLink } from '../components/ui/TextLink';
 import {
   INDEX_EXTERNAL_LINKS,
-  INDEX_FOCUS_AREAS,
   INDEX_IDENTITY,
   INDEX_METADATA,
   INDEX_SECTION_POINTERS,
@@ -85,32 +84,6 @@ export function IndexPage() {
               </div>
             ))}
           </dl>
-        </Container>
-      </section>
-
-      <section className={styles.focusSection} aria-labelledby="focus-areas-heading">
-        <Container>
-          <div className={styles.focusHeader}>
-            <SectionLabel index="02">Focus Areas</SectionLabel>
-            <h2 id="focus-areas-heading" className={styles.sectionHeading}>
-              Where my coursework and projects{' '}
-              <span className="serif-italic">sit</span>
-            </h2>
-          </div>
-
-          <ul className={styles.focusList}>
-            {INDEX_FOCUS_AREAS.map((area) => (
-              <li key={area.index} className={styles.focusRow}>
-                <span className={styles.focusIndex}>{area.index}</span>
-                <h3 className={styles.focusTitle}>{area.title}</h3>
-                <p className={styles.focusItems}>{area.items.join(' · ')}</p>
-              </li>
-            ))}
-          </ul>
-
-          <div className={styles.focusFooter}>
-            <TextLink to="/instruments">View Instruments</TextLink>
-          </div>
         </Container>
       </section>
 

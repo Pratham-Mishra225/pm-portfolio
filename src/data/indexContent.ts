@@ -1,9 +1,3 @@
-export interface FocusArea {
-  index: string;
-  title: string;
-  items: readonly string[];
-}
-
 export interface IndexMetaItem {
   label: string;
   value: string;
@@ -55,34 +49,6 @@ export const INDEX_METADATA: readonly IndexMetaItem[] = [
     label: 'Location',
     value: 'Mumbai, India',
     detail: 'Seeking Data Science & ML internships',
-  },
-] as const;
-
-export const INDEX_FOCUS_AREAS: readonly FocusArea[] = [
-  {
-    index: '01',
-    title: 'Programming & Querying',
-    items: ['Python', 'SQL', 'Java(DSA)'],
-  },
-  {
-    index: '02',
-    title: 'Data Analysis',
-    items: [
-      'Pandas',
-      'NumPy',
-      'Exploratory Data Analysis (EDA)',
-      'Statistical Analysis',
-    ],
-  },
-  {
-    index: '03',
-    title: 'Machine Learning',
-    items: ['Scikit-learn', 'PyTorch'],
-  },
-  {
-    index: '04',
-    title: 'Data Visualization & BI',
-    items: ['Power BI', 'Tableau', 'Matplotlib', 'Seaborn', 'Excel'],
   },
 ] as const;
 

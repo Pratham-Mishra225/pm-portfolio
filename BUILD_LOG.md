@@ -214,6 +214,65 @@ Date: 2026-12-29
 ### Next Stage
 **Stage 6 — Builds archive and interactive preview**
 
+## Refinement — Remove Repeated Content (Index & Instruments)
+
+Date: 2026-12-29
+
+### Files Changed
+- Modified: `src/data/indexContent.ts`
+- Modified: `src/pages/IndexPage.tsx`
+- Modified: `src/pages/IndexPage.module.css`
+- Modified: `src/data/instrumentsContent.ts`
+- Modified: `src/pages/InstrumentsPage.tsx`
+- Modified: `src/pages/InstrumentsPage.module.css`
+
+### Changes Made
+- **Index (`/`):** Removed the entire Focus Areas section (heading, 4 category rows, technology lists, `View Instruments` link), `INDEX_FOCUS_AREAS`, and unused focus CSS. Added `padding-block: var(--section-space)` to `.exploreSection` so the preserved 4-item directory strip sits cleanly below the dark-green metadata band.
+- **Instruments (`/instruments`):**
+  - Removed `4 CATEGORIES · 14 ENTRIES` from the top metadata bar (kept `02 Instruments`).
+  - Replaced intro copy with the exact text: *"A plain register of the languages, analysis libraries, machine learning frameworks, and reporting tools used across my work."*
+  - Removed entry-count labels (`3 ENTRIES`, `4 ENTRIES`, `2 ENTRIES`, `5 ENTRIES`) from category headers; kept `01`–`04` and all four category names.
+  - Simplified category rows to a two-column layout (category index + title on the left; numbered technology names on the right) preserving all 14 entries verbatim.
+  - Removed inline project-reference annotations and the dark-green `02.1 CROSS-REFERENCE` section, plus unused `INSTRUMENT_PROJECT_LINKS` / `INSTRUMENT_TOTAL_COUNT` logic and styles.
+  - Added a single restrained bottom handoff link (`03 Builds` -> `/builds`) styled to match the Index directory strip.
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-DKavAtQp.css` 22.39 kB, `dist/assets/index-DPcpVv_f.js` 274.78 kB, built in 1.56s).
+
+### Limitations
+- Interactive headless browser screenshot/click verification was not run in this environment; code-level responsive and build checks passed.
+
+## Refinement — Shared Prev / Next Page Navigation
+
+Date: 2026-12-29
+
+### Files Created or Modified
+- Created: `src/components/layout/PageNavigation.tsx`, `src/components/layout/PageNavigation.module.css`
+- Modified: `src/data/navigation.ts`
+- Modified: `src/pages/InstrumentsPage.tsx`, `src/pages/InstrumentsPage.module.css`
+- Modified: `src/pages/BuildsPage.tsx`, `src/pages/TrajectoryPage.tsx`, `src/pages/CredentialsPage.tsx`
+
+### Implementation & Integration
+- Added `PageNavItem` and `PAGE_NAV_ITEMS` to `src/data/navigation.ts` with exact section numbers, titles, routes, and descriptions.
+- Built `PageNavigation` accepting required `previous` and optional `next`:
+  - Uses `#d8d5cc` top/bottom borders and vertical centre divider on desktop (`>= 768px`), switching to a stacked layout with a horizontal divider on mobile.
+  - Full-column React Router `<Link>` targets with `rel="prev"`/`rel="next"`, `lucide-react` `ArrowLeft`/`ArrowRight` icons, hover tint (`--interactive-hover-bg`), and subtle directional arrow shift using existing motion tokens.
+  - Renders a single column when `next` is omitted (no empty second column or placeholder).
+- Integrated into `InstrumentsPage` (`01 Index` / `03 Builds`, replacing the old `.handoffSection` and removing its unused CSS), `BuildsPage` (`02 Instruments` / `04 Trajectory`), `TrajectoryPage` (`03 Builds` / `05 Credentials`), and `CredentialsPage` (`04 Trajectory` only).
+- Left `IndexPage`, `BuildCaseStudyPage`, `SiteHeader`, `SiteFooter`, and `data.json` untouched.
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-Bc6Q34Oz.css` 23.48 kB, `dist/assets/index-T_LBJoQW.js` 276.78 kB, built in 2.64s).
+
+### Known Limitations
+- Interactive headless browser screenshot/click verification across desktop and mobile widths was not run in this environment; code-level responsive, accessibility, and build checks passed.
+
+
+
 
 
 

@@ -1,4 +1,4 @@
-/* Stage 5 — Instruments editorial technical index */
+/* Instruments editorial technical index */
 
 .intro {
   padding-top: clamp(2.5rem, 1.75rem + 3vw, 5rem);
@@ -7,21 +7,9 @@
 
 .introTop {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
   padding-bottom: var(--space-5);
   border-bottom: var(--border-width) solid var(--border-subtle);
-}
-
-.introMeta {
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .introGrid {
@@ -74,26 +62,11 @@
   gap: var(--space-2);
 }
 
-.categoryIndexRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
 .categoryIndex {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
   letter-spacing: var(--tracking-wider);
   color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.categoryCount {
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -131,12 +104,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.entryBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
 .entryName {
   font-family: var(--font-body);
   font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
@@ -144,104 +111,6 @@
   line-height: 1.35;
   color: var(--text-primary);
   overflow-wrap: break-word;
-}
-
-.entryProjects {
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-/* Cross-reference section — deliberate forest green band */
-.connectionsBand {
-  background-color: var(--surface-inverse);
-  color: var(--text-inverse);
-  --focus-ring-color: var(--accent-on-inverse);
-  padding-block: var(--section-space);
-}
-
-.connectionsHeader {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  margin-bottom: var(--space-7);
-}
-
-.connectionsHeading {
-  font-family: var(--font-display);
-  font-size: var(--text-section);
-  font-weight: 400;
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
-  color: var(--text-inverse);
-  max-width: 18ch;
-}
-
-.connectionsNote {
-  font-family: var(--font-body);
-  font-size: var(--text-label);
-  line-height: var(--leading-relaxed);
-  color: var(--text-inverse-secondary);
-  max-width: 52ch;
-}
-
-.connectionList {
-  border-top: var(--border-width) solid var(--border-inverse);
-}
-
-.connectionRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2);
-  padding-block: var(--space-4);
-  border-bottom: var(--border-width) solid var(--border-inverse);
-  align-items: baseline;
-}
-
-.connectionYear {
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-wider);
-  color: var(--accent-on-inverse);
-  font-variant-numeric: tabular-nums;
-}
-
-.connectionTitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.05rem + 0.35vw, 1.375rem);
-  font-weight: 400;
-  line-height: var(--leading-snug);
-  color: var(--text-inverse);
-}
-
-.connectionTools {
-  font-family: var(--font-body);
-  font-size: var(--text-label);
-  line-height: var(--leading-relaxed);
-  color: var(--text-inverse-secondary);
-}
-
-.connectionsFooter {
-  display: flex;
-  justify-content: flex-start;
-  margin-top: var(--space-6);
-}
-
-.inverseLink {
-  color: var(--text-inverse);
-  border-bottom-color: var(--accent-on-inverse);
-}
-
-@media (min-width: 768px) {
-  .connectionRow {
-    grid-template-columns: 4.5rem minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: var(--space-5);
-  }
-
-  .connectionsFooter {
-    justify-content: flex-end;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -263,23 +132,5 @@
 
   .entryRow:first-child {
     padding-top: 0;
-  }
-
-  .entryBody {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-5);
-  }
-
-  .entryProjects {
-    text-align: right;
-    max-width: 34ch;
-  }
-
-  .connectionsHeader {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: var(--space-7);
-    align-items: start;
   }
 }

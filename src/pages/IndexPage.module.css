@@ -185,73 +185,9 @@
   color: var(--text-inverse-secondary);
 }
 
-/* Focus areas — typography-led editorial register */
-.focusSection {
-  padding-block: var(--section-space);
-}
-
-.focusHeader {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-  margin-bottom: var(--space-7);
-}
-
-.sectionHeading {
-  font-family: var(--font-display);
-  font-size: var(--text-section);
-  font-weight: 400;
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
-  color: var(--text-primary);
-  max-width: 18ch;
-}
-
-.focusList {
-  border-top: var(--border-width) solid var(--border-strong);
-}
-
-.focusRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-2);
-  padding-block: var(--space-5);
-  border-bottom: var(--border-width) solid var(--border-subtle);
-}
-
-.focusIndex {
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-wider);
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-  padding-top: 0.25rem;
-}
-
-.focusTitle {
-  font-family: var(--font-display);
-  font-size: var(--text-subheading);
-  font-weight: 400;
-  line-height: var(--leading-snug);
-  color: var(--text-primary);
-}
-
-.focusItems {
-  font-family: var(--font-body);
-  font-size: var(--text-body);
-  line-height: var(--leading-relaxed);
-  color: var(--text-secondary);
-}
-
-.focusFooter {
-  display: flex;
-  justify-content: flex-start;
-  margin-top: var(--space-5);
-}
-
 /* Section pointers — quiet index directory */
 .exploreSection {
-  padding-bottom: var(--section-space);
+  padding-block: var(--section-space);
 }
 
 .exploreGrid {
@@ -338,16 +274,6 @@
     border-bottom: 0;
   }
 
-  .focusRow {
-    grid-template-columns: 4rem minmax(0, 16rem) minmax(0, 1fr);
-    align-items: baseline;
-    gap: var(--space-5);
-  }
-
-  .focusFooter {
-    justify-content: flex-end;
-  }
-
   .exploreGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -401,12 +327,6 @@
     border-right: 0;
   }
 
-  .focusHeader {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    align-items: end;
-    gap: var(--space-6);
-  }
-
   .exploreGrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -414,6 +334,10 @@
   .exploreCard {
     padding-inline: var(--space-5);
     border-right: var(--border-width) solid var(--border-subtle);
+  }
+
+  .exploreCard:nth-child(odd) {
+    padding-left: var(--space-5);
   }
 
   .exploreCard:first-child {
