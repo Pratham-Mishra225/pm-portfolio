@@ -56,3 +56,91 @@ pm-portfolio/
 - Repository is ready for the design system stage (CSS variables, typography, base layout tokens) and subsequent implementation of the five sections (`Index`, `Instruments`, `Builds`, `Trajectory`, `Credentials`).
 - `src/App.tsx` currently returns `null`; `src/main.tsx` mounts it inside `StrictMode` and `BrowserRouter`.
 - No Git commits or remote modifications were performed.
+
+## Stage 2 — Design System (Complete)
+
+Date: 2026-12-29
+
+### Summary
+Established the foundational editorial engineering journal design system: colour and semantic tokens, Google Fonts typography scale, layout grid and spacing variables, global reset and accessibility defaults, motion conventions, and five reusable UI primitives. No portfolio sections, navigation, or demo content were added.
+
+### Files Created or Modified
+- Modified: `index.html` (Google Fonts links for Fraunces, DM Sans, IBM Plex Mono)
+- Modified: `src/main.tsx` (imports `tokens.css`, `typography.css`, `global.css`, `utilities.css`)
+- Created: `src/styles/tokens.css`, `src/styles/typography.css`, `src/styles/global.css`, `src/styles/utilities.css`
+- Created: `src/components/ui/Button.tsx`, `src/components/ui/Button.module.css`
+- Created: `src/components/ui/Container.tsx`, `src/components/ui/Container.module.css`
+- Created: `src/components/ui/SectionLabel.tsx`, `src/components/ui/SectionLabel.module.css`
+- Created: `src/components/ui/Divider.tsx`, `src/components/ui/Divider.module.css`
+- Created: `src/components/ui/TextLink.tsx`, `src/components/ui/TextLink.module.css`
+
+### Design Tokens Established
+- Primary palette: `--color-paper` (`#f3f0e5`), `--color-forest` (`#193c30`), `--color-lime` (`#d8eb94`), `--color-ink` (`#252723`), `--color-sage` (`#a8b5a0`)
+- Supporting palette: `--color-lavender` (`#c8b8f0`), `--color-apricot` (`#e7a47c`), `--color-stone` (`#c8c3b6`), `--color-moss` (`#526d5d`)
+- Semantic tokens: backgrounds/surfaces (`--bg`, `--surface`, `--surface-inverse`), text (`--text-primary`, `--text-secondary`, `--text-muted`, `--text-inverse`, `--text-inverse-secondary`), accents, borders/rules, interactive/focus/selection states
+- Typography: `--font-display` (Fraunces), `--font-body` (DM Sans), `--font-mono` (IBM Plex Mono), fluid scale (`--text-display` through `--text-meta`), line-height and tracking scales, `.serif-italic` emphasis class
+- Layout & spacing: `--container-max` (`82rem`), responsive `--gutter`, 12-column editorial grid (`4` / `8` / `12` responsive columns in `.editorial-grid`), `--space-1` through `--space-10`, `--section-space`, restrained radii (`0px`, `2px`, `4px`)
+- Motion conventions: transform/opacity/color durations and easing tokens with `prefers-reduced-motion: reduce` overrides; no global smooth scrolling
+
+### Components Created
+- `Button` (`primary` | `secondary` | `ghost`, `sm` | `md`)
+- `Container` (polymorphic `as`, responsive max-width and gutters)
+- `SectionLabel` (optional monospaced `index`, `inverse` mode)
+- `Divider` (`horizontal` | `vertical`, `subtle` | `strong` | `inverse`)
+- `TextLink` (React Router `to` or anchor `href` with safe `rel`, `default` | `subtle`)
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.80 kB, `dist/assets/index-*.css` 6.29 kB, `dist/assets/index-*.js` 254.37 kB, built in 771ms).
+
+### Known Limitations
+- Google Fonts are loaded via external stylesheet; offline environments fall back to Georgia / system sans / system monospace stacks.
+- UI primitives are not yet visually rendered on a page because `src/App.tsx` intentionally remains `null` until layout/section stages.
+
+## Stage 3 — Site Shell and Navigation (Complete)
+
+Date: 2026-12-29
+
+### Files Created or Modified
+- Modified: `src/App.tsx`
+- Created: `src/data/navigation.ts`
+- Created: `src/components/layout/SiteHeader.tsx`, `src/components/layout/SiteHeader.module.css`
+- Created: `src/components/layout/SiteFooter.tsx`, `src/components/layout/SiteFooter.module.css`
+- Created: `src/components/layout/SiteLayout.tsx`, `src/components/layout/SiteLayout.module.css`
+- Created: `src/pages/PageShell.tsx`, `src/pages/PageShell.module.css`
+- Created: `src/pages/IndexPage.tsx`, `src/pages/InstrumentsPage.tsx`, `src/pages/BuildsPage.tsx`, `src/pages/TrajectoryPage.tsx`, `src/pages/CredentialsPage.tsx`, `src/pages/NotFoundPage.tsx`
+- Created: `src/pages/builds/BuildCaseStudyPage.tsx`
+
+### Implementation Summary
+- **Header & Navigation:** Text-based wordmark (`pm-portfolio`), skip-to-content link, semantic `<nav>` landmarks (`Primary` and `Primary mobile`), and all five destinations (`01 Index`, `02 Instruments`, `03 Builds`, `04 Trajectory`, `05 Credentials`) driven by `PRIMARY_NAV_ITEMS`. Active routes are styled via React Router `NavLink` (`Index` uses `end`; `/builds/:slug` keeps `Builds` active). Mobile menu (`< 768px`) uses a `Menu`/`X` toggle button with `aria-expanded`, `aria-controls`, `aria-label`, Escape-to-close, and automatic close on route change without `setState` in an effect.
+- **Footer:** Restrained shared footer with `Divider`, `Container`, `pm-portfolio` identity label, and neutral subtitle. No unverified social/contact URLs, emails, or dates added.
+- **Layout & Routes:** `SiteLayout` wraps `<Outlet />` in `<main id="main-content" tabIndex={-1}>` with `overflow-x: clip`. Neutral placeholder page shells exist for `/`, `/instruments`, `/builds`, `/builds/:slug`, `/trajectory`, `/credentials`, and `*` (404). `BuildCaseStudyPage` validates the `:slug` pattern and renders a fallback with a link back to `/builds` when invalid.
+
+### Routes Tested (Dev Server HTTP Check)
+- `/` -> `HTTP 200`
+- `/instruments` -> `HTTP 200`
+- `/builds` -> `HTTP 200`
+- `/builds/sample-slug` -> `HTTP 200`
+- `/trajectory` -> `HTTP 200`
+- `/credentials` -> `HTTP 200`
+- `/unknown-path` -> `HTTP 200`
+
+### Commands Executed & Results
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.80 kB, `dist/assets/index-BsLJC4G1.css` 12.02 kB, `dist/assets/index-kdImA-xB.js` 267.07 kB, built in 3.02s).
+- Dev server SPA route probe: all 7 routes returned `HTTP 200` and server exited cleanly.
+
+### Responsive & Accessibility Checks
+- Implemented breakpoint switch at `768px` (compact mobile toggle below `768px`, inline 5-link bar at `>= 768px`).
+- `overflow-x: clip` on `.shell`, `min-width/height: 2.75rem` mobile button touch target, no hover-only controls, visible `:focus-visible` outlines, skip link, semantic `<header>`, `<nav>`, `<main>`, `<footer>`, `aria-expanded` / `aria-controls` / `aria-label` on mobile menu toggle, Escape key close.
+
+### Known Gaps / Limitations
+- No interactive headless browser visual screenshot/click audit was run in this environment; HTTP SPA fallback and code-level checks passed.
+- Verified social, GitHub, and contact details are not yet provided, so none are rendered in the footer.
+
+### Next Stage
+**Stage 4 — Index homepage**
+
+

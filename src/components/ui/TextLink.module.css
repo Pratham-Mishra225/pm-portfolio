@@ -1,0 +1,23 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: inherit;
+  text-decoration: none;
+  border-bottom: var(--border-width) solid currentColor;
+  padding-bottom: 2px;
+  transition: var(--transition-color), opacity var(--duration-fast) var(--ease-standard);
+}
+
+.link:hover {
+  opacity: 0.72;
+}
+
+.subtle {
+  border-bottom-color: var(--border-strong);
+}
+
+.subtle:hover {
+  border-bottom-color: currentColor;
+  opacity: 1;
+}

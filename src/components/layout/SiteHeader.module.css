@@ -1,0 +1,164 @@
+.header {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 4.5rem;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.wordmark:hover {
+  color: var(--accent);
+}
+
+.desktopNav {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding-block: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 400;
+  color: var(--text-secondary);
+  border-bottom: 1.5px solid transparent;
+  transition: var(--transition-color);
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--border-strong);
+}
+
+.navLinkActive {
+  color: var(--text-primary);
+  font-weight: 500;
+  border-bottom-color: var(--accent);
+}
+
+.navIndex {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.navLinkActive .navIndex {
+  color: var(--accent);
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  transition: var(--transition-color);
+}
+
+.menuButton:hover {
+  background-color: var(--interactive-hover-bg);
+  border-color: var(--border-strong);
+}
+
+.mobilePanel {
+  background-color: var(--bg);
+}
+
+.mobileNavList {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-3);
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  border-bottom: var(--border-width) solid var(--border-subtle);
+  transition: var(--transition-color);
+}
+
+.mobileNavItem:last-child .mobileNavLink {
+  border-bottom: 0;
+}
+
+.mobileNavLink:hover {
+  color: var(--text-primary);
+}
+
+.mobileNavLinkActive {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.mobileNavLinkActive .navIndex {
+  color: var(--accent);
+}
+
+.skipLink {
+  position: absolute;
+  left: var(--gutter);
+  top: var(--space-2);
+  z-index: 50;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--accent);
+  color: var(--text-inverse);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  border-radius: var(--radius-xs);
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .desktopNav {
+    display: block;
+  }
+
+  .menuButton,
+  .mobilePanel {
+    display: none;
+  }
+}

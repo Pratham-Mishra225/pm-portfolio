@@ -1,0 +1,121 @@
+/* Design tokens — editorial engineering journal */
+
+:root {
+  /* Primary palette */
+  --color-paper: #f3f0e5;
+  --color-forest: #193c30;
+  --color-lime: #d8eb94;
+  --color-ink: #252723;
+  --color-sage: #a8b5a0;
+
+  /* Supporting accents (use sparingly) */
+  --color-lavender: #c8b8f0;
+  --color-apricot: #e7a47c;
+  --color-stone: #c8c3b6;
+  --color-moss: #526d5d;
+
+  /* Semantic tokens — light paper ground (default) */
+  --bg: var(--color-paper);
+  --surface: #ece8da;
+  --surface-inverse: var(--color-forest);
+  --text-primary: var(--color-ink);
+  --text-secondary: #4e534b;
+  --text-muted: #5c6358;
+  --text-inverse: var(--color-paper);
+  --text-inverse-secondary: #cdd6c7;
+
+  /* Accents */
+  --accent: var(--color-forest);
+  --accent-highlight: var(--color-lime);
+  --accent-on-inverse: var(--color-lime);
+  --accent-lavender: var(--color-lavender);
+  --accent-apricot: var(--color-apricot);
+
+  /* Borders & rules */
+  --border-subtle: rgba(37, 39, 35, 0.14);
+  --border-strong: rgba(37, 39, 35, 0.34);
+  --border-inverse: rgba(243, 240, 229, 0.22);
+  --border-width: 1px;
+
+  /* Interactive states */
+  --interactive-hover-bg: rgba(25, 60, 48, 0.06);
+  --interactive-active-bg: rgba(25, 60, 48, 0.12);
+  --focus-ring-color: var(--color-forest);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --selection-bg: var(--color-lime);
+  --selection-text: var(--color-ink);
+
+  /* Typography — font families */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Typography — fluid scale */
+  --text-display: clamp(2.5rem, 1.8rem + 3.2vw, 4.75rem);
+  --text-section: clamp(1.85rem, 1.45rem + 1.8vw, 3rem);
+  --text-subheading: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem);
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-body: 1rem;
+  --text-label: 0.875rem;
+  --text-meta: 0.75rem;
+
+  /* Typography — line heights & tracking */
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.08em;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Layout & editorial grid */
+  --container-max: 82rem;
+  --gutter: clamp(1.25rem, 0.75rem + 2.2vw, 3rem);
+  --grid-columns: 12;
+  --grid-gap: clamp(1rem, 0.75rem + 1vw, 2rem);
+  --section-space: clamp(3.5rem, 2.5rem + 4.5vw, 7.5rem);
+
+  /* Editorial corner radii (restrained) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* Motion conventions (transform + opacity only) */
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 380ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-color: color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+  --transition-interactive: transform var(--duration-base) var(--ease-standard),
+    opacity var(--duration-base) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+
+  /* Breakpoint reference: 320px | 390px | 768px | 1024px | 1440px */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+}

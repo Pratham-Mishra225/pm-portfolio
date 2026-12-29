@@ -1,0 +1,32 @@
+.divider {
+  margin: 0;
+  border: 0;
+  flex-shrink: 0;
+}
+
+.horizontal {
+  width: 100%;
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.vertical {
+  width: 0;
+  align-self: stretch;
+  border-left: var(--border-width) solid var(--border-subtle);
+}
+
+.strong.horizontal {
+  border-top-color: var(--border-strong);
+}
+
+.strong.vertical {
+  border-left-color: var(--border-strong);
+}
+
+.inverse.horizontal {
+  border-top-color: var(--border-inverse);
+}
+
+.inverse.vertical {
+  border-left-color: var(--border-inverse);
+}
