@@ -212,7 +212,7 @@ Date: 2026-12-29
 - Cross-reference rows link to `/builds` rather than `/builds/:slug` until Builds slugs are finalized in Stage 6.
 
 ### Next Stage
-**Stage 6 — Builds archive and interactive preview**
+**Stage 5.1 — Builds archive and interactive preview**
 
 ## Refinement — Remove Repeated Content (Index & Instruments)
 
@@ -270,6 +270,44 @@ Date: 2026-12-29
 
 ### Known Limitations
 - Interactive headless browser screenshot/click verification across desktop and mobile widths was not run in this environment; code-level responsive, accessibility, and build checks passed.
+
+## Stage 6 — Builds Archive and Interactive Preview (Complete)
+
+Date: 2026-12-29
+
+### Files Created or Modified
+- Created: `src/data/buildsContent.ts`
+- Created: `src/components/builds/BuildPreviewPanel.tsx`, `src/components/builds/BuildPreviewPanel.module.css`
+- Created: `src/pages/BuildsPage.module.css`
+- Modified: `src/pages/BuildsPage.tsx`
+
+### Project Data Fields Used
+- All 10 projects from `data.json` (`projects`): `title`, `year`, `tech`, `github`, `liveDemo`, `highlights`.
+- Derived deterministic, collision-free slugs matching `/^[a-z0-9]+(?:-[a-z0-9]+)*$/`.
+- `data.json` does not include a `category` field, so none was invented; missing fields (`year: null`, `tech: []`, `highlights: []` on `InsightRAG` and `CreditGuard`, and missing URLs) are omitted or noted honestly.
+- `data.json` was not modified.
+
+### Archive, Preview & Responsive Behaviour
+- **Editorial Introduction:** `03 Builds` top rule with asymmetric 7/5 desktop layout, Fraunces heading (*Selected work, recorded plainly.*), and neutral description.
+- **Desktop (`>= 1024px`):** Two-panel layout with equal-weight hairline-ruled archive rows on the left (`01`–`10`, title, year when present) and a sticky typography-led `BuildPreviewPanel` on the right. Active selection uses React state (deterministically initialized to project `01`), forest-green left border accent, and `--surface` highlight. No autoplay or hover-to-select.
+- **Mobile & Tablet (`< 1024px`):** Shares the same `selectedSlug` state and `BuildPreviewPanel` component as an inline expandable accordion below the tapped project row, with `aria-pressed`, `aria-expanded`, and `aria-controls`.
+- **Actions:** Every project includes `Open case study` (`/builds/:slug`). `GitHub` and `View deployment` render only when valid URLs exist in `data.json` (7 projects have `github`; 2 have `liveDemo`: `QuizCraft` and `BlogSpace`).
+- **Bottom Navigation:** Reuses shared `PageNavigation` (`02 Instruments` / `04 Trajectory`).
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-O21kf8w-.css` 29.60 kB, `dist/assets/index-BmRoiCNX.js` 285.91 kB, built in 980ms).
+
+### Known Gaps
+- `public/projects/` contains no screenshots or diagrams, so all previews use deliberate typography-led composition with no fake media.
+- `InsightRAG` and `CreditGuard` currently lack `year`, `tech`, and `highlights` in `data.json`.
+- `Sales Analytics Dashboard`, `PromptVault`, and `AI Decision Intelligence System (AIDIS)` have no `github` or `liveDemo` URLs recorded.
+- Interactive headless browser screenshot/click verification across `320px`–`1440px` was not run in this environment.
+
+### Next Stage
+`Stage 7 — Reusable case-study template`
+
 
 
 
