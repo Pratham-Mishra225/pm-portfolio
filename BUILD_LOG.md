@@ -343,6 +343,47 @@ Date: 2026-12-29
 ### Next Stage
 `Stage 8 — Populate and verify project case studies`
 
+## Stage 8 — Populate and Verify All Project Case Studies (Complete)
+
+Date: 2026-12-29
+
+### Files Modified
+- Modified: `src/data/caseStudies.ts`
+
+### All 10 Projects Populated
+All entries use the existing reusable `BuildCaseStudyPage` template with exactly four chapters (`01 Problem`, `02 Approach`, `03 Implementation`, `04 Learnings`), preserving the archive order and slugs from `src/data/buildsContent.ts`:
+1. `customer-churn-prediction` — Customer Churn Prediction (2026)
+2. `quizcraft` — QuizCraft (2026)
+3. `google-play-store-data-analysis` — Google Play Store Data Analysis (2026)
+4. `social-media-crisis-agent` — Social Media Crisis Agent (2026)
+5. `blogspace` — BlogSpace (2026)
+6. `sales-analytics-dashboard` — Sales Analytics Dashboard (2026)
+7. `promptvault` — PromptVault (2026)
+8. `ai-decision-intelligence-system-aidis` — AI Decision Intelligence System (AIDIS) (2025)
+9. `insightrag` — InsightRAG (pending metadata/notes)
+10. `creditguard` — CreditGuard (pending metadata/notes)
+
+### Sources Used & Verification
+- Verified strictly against root `data.json` and `src/data/buildsContent.ts` (no sibling project repositories exist inside this workspace sandbox).
+- `data.json` was not modified; no metrics, architecture components, dates, technologies, URLs, or personal outcomes were invented.
+- `public/projects/` contains no authentic screenshots or diagrams, so all 10 case studies remain text-led with no media placeholders added.
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-DJp7SPa2.css` 34.57 kB, `dist/assets/index-DoJxlLBB.js` 298.69 kB, built in 1.06s).
+
+### Remaining Content Gaps
+- `InsightRAG` and `CreditGuard`: missing `year`, `tech`, and `highlights` in `data.json`; case studies explicitly note pending documentation.
+- `Sales Analytics Dashboard`, `PromptVault`, and `AI Decision Intelligence System (AIDIS)`: no recorded `github` or `liveDemo` URLs.
+- Deeper engineering learnings/trade-offs (from individual project READMEs and source repos outside this workspace) have not yet been supplied in `data.json`.
+- No screenshots or diagrams exist in `public/projects/`.
+- Interactive headless browser inspection across case studies was not run in this environment.
+
+### Next Stage
+`Stage 9 — Trajectory, Credentials and final QA`
+
+
 
 
 
