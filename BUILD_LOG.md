@@ -383,6 +383,37 @@ All entries use the existing reusable `BuildCaseStudyPage` template with exactly
 ### Next Stage
 `Stage 9 — Trajectory, Credentials and final QA`
 
+## Stage 9 — Trajectory, Credentials and Final QA (Complete)
+
+Date: 2026-12-29
+
+### Files Created or Modified
+- Created: `src/data/trajectoryContent.ts`
+- Created: `src/pages/TrajectoryPage.module.css`
+- Modified: `src/pages/TrajectoryPage.tsx`
+- Created: `src/data/credentialsContent.ts`
+- Created: `src/pages/CredentialsPage.module.css`
+- Modified: `src/pages/CredentialsPage.tsx`
+
+### Implementation Summary
+- **Trajectory (`/trajectory`):** Section header `04 / TRAJECTORY` with Fraunces heading (*Experience, recorded in order.*) and a single vertical timeline spine (no zigzag/alternating layout). Displays only the 2 verified work experience entries from `data.json` (`Management Executive` at `Axios EDIC, TCET Mumbai`, and `Cybersecurity Research Intern (Academic Internship)` at `CyberPeace Foundation`) with duration, location, role, organization, and highlights. Dates stack above role details on mobile (`< 768px`). Reuses shared `PageNavigation` (`03 Builds` / `05 Credentials`).
+- **Credentials (`/credentials`):** Section header `05 / CREDENTIALS` with heading `Proof of learning.` and a single-column editorial register containing the 3 verified completed entries from `data.json` (`01 McKinsey Forward Program`, `02 Aspire leaders Program`, `03 Machine Learning Specialization`). Supports optional `category` and `verifyUrl` fields (omitted cleanly when absent; no placeholder links). Reuses shared `PageNavigation` (`04 Trajectory` only).
+
+### QA & Verification Results
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-DBijiORl.css` 40.76 kB, `dist/assets/index-BMFYi5rP.js` 303.18 kB, built in 1.95s).
+- Dev server SPA route probe (port `5199`): all 17 routes (`/`, `/instruments`, `/builds`, `/trajectory`, `/credentials`, all 10 `/builds/:slug` routes, `/builds/non-existent-slug`, and `/unknown-path`) returned `HTTP 200` and stopped cleanly.
+- Verified no fabricated URLs, metrics, dates, or AI/stock imagery exist across the site; `data.json` and `AGENTS.md` remain untouched.
+
+### Known Gaps & Deployment Status
+- Interactive headless browser visual/click testing across `320px`, `390px`, `768px`, `1024px`, and `1440px` was not executed in this environment; responsive CSS breakpoints and HTTP SPA fallback passed.
+- Credentials have no verification URLs in `data.json`, so no `Verify Credential` links are rendered.
+- `InsightRAG` and `CreditGuard` remain missing `year`, `tech`, and `highlights` in `data.json`; `public/projects/` contains no screenshots or diagrams.
+- **Deployment:** Not connected to Vercel (no `.vercel/` or `vercel.json` present). Ready for manual connection/deploy once authenticated; add an SPA rewrite rule in `vercel.json` (`"/(.*)" -> "/index.html"`) so direct client-route refreshes resolve cleanly in production.
+- No Git commit performed (per instructions).
+
+
 
 
 
