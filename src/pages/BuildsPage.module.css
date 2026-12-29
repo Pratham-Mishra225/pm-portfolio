@@ -119,6 +119,46 @@
   display: none;
 }
 
+@media (max-width: 767px) {
+  .intro {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+
+  .introTop {
+    padding-bottom: var(--space-4);
+  }
+
+  .introGrid {
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+  }
+
+  .archiveSection {
+    padding-bottom: var(--space-8);
+  }
+}
+
+@media (max-width: 1023px) {
+  .projectButton {
+    min-height: 3.25rem;
+    padding-block: 0.95rem;
+    padding-inline: var(--space-3) var(--space-2);
+  }
+
+  .mobilePreview {
+    background-color: var(--surface);
+    border-left: 3px solid var(--accent);
+    padding: 0 var(--space-3) var(--space-5) calc(var(--space-3) + 2.25rem + var(--space-3));
+  }
+}
+
+@media (max-width: 520px) {
+  .mobilePreview {
+    padding: 0 var(--space-3) var(--space-5) var(--space-3);
+  }
+}
+
 @media (min-width: 1024px) {
   .introGrid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

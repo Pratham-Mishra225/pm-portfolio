@@ -473,6 +473,42 @@ Date: 2026-12-29
 - `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-CHW6I7y4.css` 41.98 kB, `dist/assets/index-CEs-GYAa.js` 304.26 kB, built in 2.24s).
 - Interactive headless browser visual inspection across `320px`–`1440px` was not run in this environment.
 
+## Refinement — Mobile Responsiveness (Mobile-Only Overrides)
+
+Date: 2026-12-29
+
+### Problems Identified
+- **Builds mobile (`< 1024px`):** Expanded project previews stacked 6 competing borders (item bottom border, selected button left border, preview 4-sided border, and 4 inner horizontal rules) and felt visually heavy and disconnected from the selected row.
+- **Tablet header (`768px`–`1023px`):** Five inline nav links plus the wordmark sat tight at `768px` with `gap: var(--space-5)`.
+- **Mobile vertical rhythm & tap targets (`< 768px`):** Header, intro blocks, prev/next nav, footer frame padding, and inline links (`externalLink`, `verifyLink`, `backLink`, `returnToTop`) had slightly oversized vertical spacing or compact tap heights.
+- **Trajectory mobile (`< 768px`):** Timeline spine gutter (`padding-left: var(--space-6)`) could be slightly tighter at `320px`.
+
+### Files Changed (CSS-only, zero desktop `1440px` changes)
+- `src/pages/BuildsPage.module.css`
+- `src/components/builds/BuildPreviewPanel.module.css`
+- `src/components/layout/SiteHeader.module.css`
+- `src/components/layout/PageNavigation.module.css`
+- `src/components/layout/SiteFooter.module.css`
+- `src/pages/IndexPage.module.css`
+- `src/pages/InstrumentsPage.module.css`
+- `src/pages/TrajectoryPage.module.css`
+- `src/pages/CredentialsPage.module.css`
+- `src/pages/builds/BuildCaseStudyPage.module.css`
+
+### Mobile-Only Changes Implemented
+- Scoped every rule strictly inside `@media (max-width: 1023px)`, `@media (max-width: 767px)`, `@media (max-width: 520px)`, or `@media (min-width: 768px) and (max-width: 1023px)` (for tablet nav spacing). No `>= 1024px` / `1440px` desktop rules were altered.
+- **Builds:** Joined `.mobilePreview` visually to `.projectButtonSelected` with a single left accent rule and `--surface` fill; removed redundant `.panel` outer border and inner dividers on mobile (keeping one divider above `.actions`); tightened internal gaps and aligned text cleanly (switching to flush `--space-3` left indent below `520px`).
+- **Shared layout:** Tightened mobile header height (`4rem`), `44px` minimum mobile menu link target, tablet `768px` nav gap (`var(--space-4)`), compact `PageNavigation` mobile spacing with left-aligned `nextMetaRow`, and edge-aligned mobile `SiteFooter` frame with `2.5rem` min tap target on `Return to top ↑`.
+- **Pages:** Tightened mobile intro/section rhythm and ensured comfortable tap heights on inline external/verify/back links across Index, Instruments, Trajectory (tighter spine gutter), Credentials, and Case Study pages.
+
+### Verification & Remaining Issues
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-DDAvSl8D.css` 45.99 kB, `dist/assets/index-Bs98KquT.js` 304.67 kB, built in 2.90s).
+- Screenshots referenced in the prompt were not attached in this message, and headless browser visual inspection across `320px`–`1440px` was not executed in this environment; all CSS changes are strictly scoped to mobile/tablet media queries leaving `1440px` desktop CSS untouched.
+- No Git commit performed.
+
+
 
 
 

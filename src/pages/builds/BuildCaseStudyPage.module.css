@@ -240,6 +240,40 @@
   padding-top: var(--space-5);
 }
 
+@media (max-width: 767px) {
+  .header {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+
+  .backRow {
+    padding-bottom: var(--space-4);
+  }
+
+  .backLink,
+  .externalLink {
+    min-height: 2.25rem;
+  }
+
+  .heroGrid {
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+  }
+
+  .chaptersSection {
+    padding-bottom: var(--space-8);
+  }
+
+  .chapter {
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+  }
+
+  .returnSection {
+    padding-bottom: var(--space-8);
+  }
+}
+
 @media (min-width: 1024px) {
   .heroGrid {
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);

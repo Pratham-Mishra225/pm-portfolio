@@ -92,3 +92,20 @@
 .returnToTop:hover .arrow {
   transform: translateY(-2px);
 }
+
+@media (max-width: 767px) {
+  .footer {
+    padding-bottom: var(--space-4);
+  }
+
+  .frame {
+    padding-inline: 0;
+    padding-block: var(--space-4);
+    gap: var(--space-3);
+    border-radius: 0;
+  }
+
+  .returnToTop {
+    min-height: 2.5rem;
+  }
+}

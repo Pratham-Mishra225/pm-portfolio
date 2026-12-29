@@ -24,7 +24,7 @@ const RAW_CREDENTIALS: readonly CredentialRecord[] = [
   },
   {
     title: 'Machine Learning Specialization',
-    issuer: 'DeepLearning.AI',
+    issuer: 'DeepLearning.AI | Standford Online',
     issuedAt: '2026-12',
     dateLabel: 'December 2026',
     status: 'Completed',

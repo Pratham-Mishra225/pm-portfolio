@@ -152,6 +152,23 @@
   transform: translateY(0);
 }
 
+@media (max-width: 767px) {
+  .inner {
+    min-height: 4rem;
+  }
+
+  .mobileNavLink {
+    min-height: 2.75rem;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .navList {
+    gap: var(--space-4);
+  }
+}
+
 @media (min-width: 768px) {
   .desktopNav {
     display: block;

@@ -159,6 +159,44 @@
   background-color: var(--border-strong);
 }
 
+@media (max-width: 767px) {
+  .intro {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+
+  .introTop {
+    padding-bottom: var(--space-4);
+  }
+
+  .introGrid {
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+  }
+
+  .timelineSection {
+    padding-bottom: var(--space-8);
+  }
+
+  .entry {
+    padding-block: var(--space-6);
+    padding-left: var(--space-5);
+  }
+
+  .entry::before {
+    left: 0.3125rem;
+  }
+
+  .entry:last-child::before {
+    height: calc(var(--space-6) + 0.55rem);
+  }
+
+  .marker {
+    left: 0.0625rem;
+    top: calc(var(--space-6) + 0.2rem);
+  }
+}
+
 @media (min-width: 768px) {
   .entry {
     grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);

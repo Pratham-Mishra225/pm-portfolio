@@ -107,6 +107,31 @@
   overflow-wrap: break-word;
 }
 
+@media (max-width: 767px) {
+  .intro {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+  }
+
+  .introTop {
+    padding-bottom: var(--space-4);
+  }
+
+  .introGrid {
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+  }
+
+  .indexSection {
+    padding-bottom: var(--space-8);
+  }
+
+  .categoryRow {
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+  }
+}
+
 @media (min-width: 768px) {
   .rowContent {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

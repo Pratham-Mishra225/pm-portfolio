@@ -33,7 +33,7 @@ export const INDEX_METADATA: readonly IndexMetaItem[] = [
   {
     label: 'Program',
     value: 'B.E. Computer Engineering',
-    detail: 'Expected graduation June 2028',
+    detail: 'Expected Graduation: June 2028',
   },
   {
     label: 'Academic Standing',
@@ -43,7 +43,7 @@ export const INDEX_METADATA: readonly IndexMetaItem[] = [
   {
     label: 'Portfolio Record',
     value: '10 projects',
-    detail: '2 roles · 3 certifications',
+    detail: '3 roles · 3 certifications',
   },
   {
     label: 'Location',

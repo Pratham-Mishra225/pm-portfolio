@@ -251,6 +251,44 @@
   color: var(--text-secondary);
 }
 
+@media (max-width: 767px) {
+  .hero {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+
+  .heroTop {
+    padding-bottom: var(--space-4);
+  }
+
+  .heroGrid {
+    gap: var(--space-5);
+    padding-top: var(--space-5);
+  }
+
+  .heroAside {
+    gap: var(--space-5);
+    padding-top: var(--space-4);
+  }
+
+  .externalLink {
+    min-height: 2.25rem;
+  }
+
+  .metadataCell {
+    padding-block: var(--space-4);
+  }
+
+  .exploreSection {
+    padding-block: var(--space-8);
+  }
+
+  .exploreCard {
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+}
+
 @media (min-width: 768px) {
   .metadataGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
