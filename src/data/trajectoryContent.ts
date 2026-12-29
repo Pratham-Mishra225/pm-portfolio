@@ -14,6 +14,17 @@ export interface TrajectoryEntry {
 export const TRAJECTORY_ENTRIES: readonly TrajectoryEntry[] = [
   {
     index: '01',
+    role: 'Project-Based Intern — Data Science',
+    organization: 'Ascent Labs',
+    location: 'Remote',
+    duration: 'Nov 2026 – Dec 2026',
+    highlights: [
+      'Completed six practical projects covering exploratory data analysis, supervised machine learning, natural language processing and Generative AI.',
+      'Developed and evaluated classification and regression models using Python, Pandas and Scikit-learn.'
+    ],
+  },
+  {
+    index: '02',
     role: 'Management Executive',
     organization: 'Axios EDIC, TCET Mumbai',
     location: 'Mumbai, India',
@@ -24,7 +35,7 @@ export const TRAJECTORY_ENTRIES: readonly TrajectoryEntry[] = [
     ],
   },
   {
-    index: '02',
+    index: '03',
     role: 'Cybersecurity Research Intern (Academic Internship)',
     organization: 'CyberPeace Foundation',
     location: 'Remote',
