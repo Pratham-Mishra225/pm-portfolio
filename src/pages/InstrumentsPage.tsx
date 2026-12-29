@@ -21,7 +21,7 @@ export function InstrumentsPage() {
             </h1>
 
             <p className={styles.lead}>
-              A register of the languages, analysis libraries, machine
+              A plain register of the languages, analysis libraries, machine
               learning frameworks, and reporting tools used across my work.
             </p>
           </div>
@@ -32,22 +32,19 @@ export function InstrumentsPage() {
         <Container>
           <div className={styles.categoryList}>
             {INSTRUMENT_CATEGORIES.map((category) => (
-              <article key={category.index} className={styles.categoryBlock}>
-                <header className={styles.categoryHeader}>
-                  <span className={styles.categoryIndex}>{category.index}</span>
-                  <h2 className={styles.categoryName}>{category.name}</h2>
-                </header>
+              <article key={category.label} className={styles.categoryRow}>
+                <p className={styles.categoryMeta}>{category.label}</p>
 
-                <ul className={styles.entryList}>
-                  {category.entries.map((entry, idx) => (
-                    <li key={entry} className={styles.entryRow}>
-                      <span className={styles.entryNumber}>
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className={styles.entryName}>{entry}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className={styles.rowContent}>
+                  <h2 className={styles.categoryName}>{category.name}</h2>
+
+                  <div className={styles.techGroup}>
+                    <p className={styles.primaryTech}>{category.primary}</p>
+                    <p className={styles.secondaryTech}>
+                      {category.secondary.join(', ')}
+                    </p>
+                  </div>
+                </div>
               </article>
             ))}
           </div>

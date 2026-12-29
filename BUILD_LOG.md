@@ -450,6 +450,30 @@ Date: 2026-12-29
 - `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-tzd2csbL.css` 42.26 kB, `dist/assets/index-CGTbCgk7.js` 304.53 kB, built in 2.03s).
 - Interactive headless browser visual comparison against the reference image was not run in this environment.
 
+## Refinement — Instruments Four-Row Editorial Redesign
+
+Date: 2026-12-29
+
+### Files Changed
+- Modified: `src/data/instrumentsContent.ts`, `src/pages/InstrumentsPage.tsx`, `src/pages/InstrumentsPage.module.css`
+
+### Summary
+- Replaced numbered sub-rows with four full-width vertically stacked editorial rows separated by subtle horizontal dividers:
+  - `01 / CODE` — `Programming & Querying` (`Python`; `SQL, Java (DSA)`)
+  - `02 / ANALYSE` — `Data Analysis` (`Pandas`; `NumPy, Exploratory Data Analysis (EDA), Statistical Analysis`)
+  - `03 / MODEL` — `Machine Learning` (`Scikit-learn`; `PyTorch`)
+  - `04 / PRESENT` — `Data Visualization & BI` (`Power BI`; `Tableau, Matplotlib, Seaborn, Excel`)
+- Two-column desktop layout (`2fr` / `3fr`, ~40% / 60%, vertically centered); stacks metadata above title above technology group on mobile (`< 768px`).
+- Bold DM Sans category titles, prominent bold Forest Green primary technology (visual hierarchy only, not proficiency), and comma-separated muted Moss secondary technologies with no trailing comma, bullets, cards, badges, or logos.
+- Preserved page introduction, shared `PageNavigation`, and footer.
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-CHW6I7y4.css` 41.98 kB, `dist/assets/index-CEs-GYAa.js` 304.26 kB, built in 2.24s).
+- Interactive headless browser visual inspection across `320px`–`1440px` was not run in this environment.
+
+
 
 
 

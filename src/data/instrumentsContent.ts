@@ -1,36 +1,41 @@
 export interface InstrumentCategory {
-  index: string;
+  label: string;
   name: string;
-  entries: readonly string[];
+  primary: string;
+  secondary: readonly string[];
 }
 
 /**
- * Exact categories and entries sourced from root `data.json` (`skills`).
+ * Exact categories and technologies preserved from root `data.json` (`skills`).
+ * Primary/secondary grouping is for typographic hierarchy only, not proficiency.
  */
 export const INSTRUMENT_CATEGORIES: readonly InstrumentCategory[] = [
   {
-    index: '01',
+    label: '01 / CODE',
     name: 'Programming & Querying',
-    entries: ['Python', 'SQL', 'Java (DSA)'],
+    primary: 'Python',
+    secondary: ['SQL', 'Java (DSA)'],
   },
   {
-    index: '02',
+    label: '02 / ANALYSE',
     name: 'Data Analysis',
-    entries: [
-      'Pandas',
+    primary: 'Pandas',
+    secondary: [
       'NumPy',
       'Exploratory Data Analysis (EDA)',
       'Statistical Analysis',
     ],
   },
   {
-    index: '03',
+    label: '03 / MODEL',
     name: 'Machine Learning',
-    entries: ['Scikit-learn', 'PyTorch'],
+    primary: 'Scikit-learn',
+    secondary: ['PyTorch'],
   },
   {
-    index: '04',
+    label: '04 / PRESENT',
     name: 'Data Visualization & BI',
-    entries: ['Power BI', 'Tableau', 'Matplotlib', 'Seaborn', 'Excel'],
+    primary: 'Power BI',
+    secondary: ['Tableau', 'Matplotlib', 'Seaborn', 'Excel'],
   },
 ] as const;

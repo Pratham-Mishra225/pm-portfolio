@@ -1,4 +1,4 @@
-/* Instruments editorial technical index */
+/* Instruments editorial row redesign */
 
 .intro {
   padding-top: clamp(2.5rem, 1.75rem + 3vw, 5rem);
@@ -39,7 +39,7 @@
   align-self: end;
 }
 
-/* Technology index bands */
+/* Four full-width editorial rows */
 .indexSection {
   padding-bottom: var(--section-space);
 }
@@ -48,69 +48,71 @@
   border-top: var(--border-width) solid var(--border-strong);
 }
 
-.categoryBlock {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-  padding-block: clamp(2rem, 1.5rem + 1.5vw, 3.25rem);
+.categoryRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-block: clamp(2rem, 1.5rem + 1.8vw, 3.5rem);
   border-bottom: var(--border-width) solid var(--border-subtle);
 }
 
-.categoryHeader {
+.categoryMeta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowContent {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.categoryName {
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 1.15rem + 0.75vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.techGroup {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
 
-.categoryIndex {
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  letter-spacing: var(--tracking-wider);
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.categoryName {
-  font-family: var(--font-display);
-  font-size: var(--text-subheading);
-  font-weight: 400;
-  line-height: var(--leading-snug);
-  color: var(--text-primary);
-}
-
-.entryList {
-  display: flex;
-  flex-direction: column;
-  border-top: var(--border-width) solid var(--border-subtle);
-}
-
-.entryRow {
-  display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
-  gap: var(--space-3);
-  padding-block: var(--space-4);
-  border-bottom: var(--border-width) solid var(--border-subtle);
-  align-items: baseline;
-}
-
-.entryRow:last-child {
-  border-bottom: 0;
-}
-
-.entryNumber {
-  font-family: var(--font-mono);
-  font-size: var(--text-meta);
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.entryName {
+.primaryTech {
   font-family: var(--font-body);
-  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--text-primary);
+  font-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-forest);
   overflow-wrap: break-word;
+}
+
+.secondaryTech {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  font-weight: 400;
+  line-height: var(--leading-relaxed);
+  color: var(--color-moss);
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 768px) {
+  .rowContent {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-6);
+    align-items: center;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -120,17 +122,7 @@
     align-items: end;
   }
 
-  .categoryBlock {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  .rowContent {
     gap: var(--space-7);
-    align-items: start;
-  }
-
-  .entryList {
-    border-top: 0;
-  }
-
-  .entryRow:first-child {
-    padding-top: 0;
   }
 }
