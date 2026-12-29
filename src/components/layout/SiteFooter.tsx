@@ -17,15 +17,17 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <Container>
         <div className={styles.frame}>
-          <hr className={styles.divider} />
-
-          <div className={styles.mainRow}>
+          <div className={styles.topRow}>
             <p className={styles.signature}>PM</p>
             <p className={styles.endNote}>End of page.</p>
           </div>
 
-          <div className={styles.metaRow}>
-            <p className={styles.metaText}>Independently made · 2026</p>
+          <hr className={styles.divider} />
+
+          <div className={styles.bottomRow}>
+            <p className={styles.metaText}>
+              Personal engineering publication · 2026
+            </p>
             <button
               type="button"
               className={styles.returnToTop}
@@ -37,13 +39,6 @@ export function SiteFooter() {
                 ↑
               </span>
             </button>
-          </div>
-
-          <hr className={styles.divider} />
-
-          <div className={styles.bottomRow}>
-            <p className={styles.metaText}>Personal engineering publication</p>
-            <p className={styles.metaText}>Vol. 01</p>
           </div>
         </div>
       </Container>
