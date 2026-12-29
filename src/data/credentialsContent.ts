@@ -1,37 +1,48 @@
-export interface CredentialEntry {
-  index: string;
+export interface CredentialRecord {
   title: string;
   issuer: string;
-  year: number;
+  issuedAt: string;
+  dateLabel: string;
   status: string;
   category?: string;
   verifyUrl?: string;
 }
 
-/**
- * Completed courses and certifications sourced verbatim from root `data.json`.
- * `category` and `verifyUrl` are omitted where not supplied in `data.json`.
- */
-export const CREDENTIAL_ENTRIES: readonly CredentialEntry[] = [
+export interface CredentialEntry extends CredentialRecord {
+  index: string;
+}
+
+const RAW_CREDENTIALS: readonly CredentialRecord[] = [
   {
-    index: '01',
-    title: 'McKinsey Forward Program',
+    title: 'McKinsey.org Forward Program',
     issuer: 'McKinsey & Company',
-    year: 2025,
+    issuedAt: '2025-12',
+    dateLabel: 'December 2025',
     status: 'Completed',
+    verifyUrl:
+      'https://www.credly.com/badges/c61ea0ed-fee8-4d1b-9294-e694fcb482c1/linked_in_profile',
   },
   {
-    index: '02',
-    title: 'Aspire leaders Program',
-    issuer: 'Aspire institute',
-    year: 2026,
-    status: 'Completed',
-  },
-  {
-    index: '03',
     title: 'Machine Learning Specialization',
-    issuer: 'Andrew Ng, DeepLearning.AI',
-    year: 2026,
+    issuer: 'DeepLearning.AI',
+    issuedAt: '2026-12',
+    dateLabel: 'December 2026',
+    status: 'Completed',
+    verifyUrl:
+      'https://www.coursera.org/account/accomplishments/specialization/BG1F7YS7RJKW',
+  },
+  {
+    title: 'Aspire Leaders Program',
+    issuer: 'Aspire Institute',
+    issuedAt: '2026-09',
+    dateLabel: 'September 2026',
     status: 'Completed',
   },
-] as const;
+];
+
+export const CREDENTIAL_ENTRIES: readonly CredentialEntry[] = [...RAW_CREDENTIALS]
+  .sort((a, b) => b.issuedAt.localeCompare(a.issuedAt))
+  .map((entry, idx) => ({
+    ...entry,
+    index: String(idx + 1).padStart(2, '0'),
+  }));

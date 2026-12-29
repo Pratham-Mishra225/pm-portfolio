@@ -42,13 +42,11 @@ export function CredentialsPage() {
                     <span className={styles.metaItem}>{entry.category}</span>
                   ) : null}
                   <span className={styles.metaItem}>{entry.status}</span>
-                  <span className={styles.metaItem}>{entry.year}</span>
+                  <span className={styles.metaItem}>{entry.dateLabel}</span>
                 </div>
 
-                <h2 className={styles.title}>{entry.title}</h2>
-
-                <div className={styles.issuerRow}>
-                  <p className={styles.issuer}>{entry.issuer}</p>
+                <div className={styles.titleRow}>
+                  <h2 className={styles.title}>{entry.title}</h2>
 
                   {entry.verifyUrl ? (
                     <a
@@ -56,12 +54,15 @@ export function CredentialsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.verifyLink}
+                      aria-label={`Verify ${entry.title} (opens in a new tab)`}
                     >
-                      <span>Verify Credential</span>
-                      <ArrowUpRight size={14} aria-hidden="true" />
+                      <span>Verify</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
                     </a>
                   ) : null}
                 </div>
+
+                <p className={styles.issuer}>{entry.issuer}</p>
               </li>
             ))}
           </ol>
