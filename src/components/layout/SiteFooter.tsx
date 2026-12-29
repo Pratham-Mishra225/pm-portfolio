@@ -26,7 +26,7 @@ export function SiteFooter() {
 
           <div className={styles.bottomRow}>
             <p className={styles.metaText}>
-              Personal engineering publication · 2026
+              Personal engineering publication · 2027
             </p>
             <button
               type="button"
