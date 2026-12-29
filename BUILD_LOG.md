@@ -178,5 +178,42 @@ Date: 2026-12-29
 ### Next Stage
 **Stage 5 — Instruments**
 
+## Stage 5 — Instruments (Complete)
+
+Date: 2026-12-29
+
+### Files Created or Modified
+- Created: `src/data/instrumentsContent.ts`
+- Created: `src/pages/InstrumentsPage.module.css`
+- Modified: `src/pages/InstrumentsPage.tsx`
+
+### Instruments Page Structure
+- **Editorial Introduction:** Top rule (`02 Instruments`, `4 categories · 14 entries`), asymmetric 7/5 desktop layout with Fraunces heading (*Tools, libraries, and working methods.*) and concise explanation.
+- **Technology Index:** Four hairline-ruled category bands (`01 Programming & Querying`, `02 Data Analysis`, `03 Machine Learning`, `04 Data Visualization & BI`) with numbered entries and inline project annotations where explicitly supported by `data.json`. No pills, badges, logo walls, ratings, or proficiency bars.
+- **Project Cross-Reference:** Forest-green (`--surface-inverse`) band listing exact matches between `skills` entries and `projects[].tech` (5 matching projects), with a note that projects may also use additional technologies documented in Builds, and a link to `/builds`.
+
+### Data Fields & Categories Used
+- `skills` (verbatim categories and all 14 entries):
+  - `Programming & Querying` (3): `Python`, `SQL`, `Java(DSA)`
+  - `Data Analysis` (4): `Pandas`, `NumPy`, `Exploratory Data Analysis (EDA)`, `Statistical Analysis`
+  - `Machine Learning` (2): `Scikit-learn`, `PyTorch`
+  - `Data Visualization & BI` (5): `Power BI`, `Tableau`, `Matplotlib`, `Seaborn`, `Excel`
+- `projects[].title`, `projects[].year`, `projects[].tech` used solely for exact cross-reference matches (`Customer Churn Prediction`, `Google Play Store Data Analysis`, `Sales Analytics Dashboard`, `Social Media Crisis Agent`, `AI Decision Intelligence System (AIDIS)`).
+- `data.json` was not modified; unverified technologies, proficiency levels, and years of experience were not added.
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-C3suIxUa.css` 25.68 kB, `dist/assets/index-h6M5F0Y9.js` 279.12 kB, built in 3.06s).
+
+### Responsive Checks & Known Gaps
+- Responsive layouts cover single-column mobile (`320px`, `390px`), 3-column cross-reference rows on tablet (`768px`), and asymmetric 4/8 category splits on desktop (`1024px`, `1440px`), with `overflow-wrap: break-word` on entry names and no hover dependency.
+- Interactive headless browser screenshot/click verification was not run in this environment.
+- Cross-reference rows link to `/builds` rather than `/builds/:slug` until Builds slugs are finalized in Stage 6.
+
+### Next Stage
+**Stage 6 — Builds archive and interactive preview**
+
+
 
 
