@@ -308,6 +308,42 @@ Date: 2026-12-29
 ### Next Stage
 `Stage 7 — Reusable case-study template`
 
+## Stage 7 — Reusable Project Case-Study Template (Complete)
+
+Date: 2026-12-29
+
+### Files Created or Modified
+- Created: `src/data/caseStudies.ts`
+- Created: `src/pages/builds/BuildCaseStudyPage.module.css`
+- Modified: `src/pages/builds/BuildCaseStudyPage.tsx`
+
+### Data Model & Template Structure
+- Extended the Builds data layer via `src/data/caseStudies.ts` (`CaseStudyMedia`, `BuildCaseStudy`, `ResolvedCaseStudy`, `getCaseStudyBySlug`) linked to the single source of truth `BUILD_PROJECTS` by stable slug.
+- Reusable template structure in `BuildCaseStudyPage.tsx`:
+  - Header with top `Back to Builds` link, build index (`Build 01`), Fraunces title, optional subtitle, metadata rail (year, technologies, conditional `GitHub` and `View deployment` links).
+  - Optional authentic media section rendered only when `image` or `diagram` is provided (omitted when absent; no placeholders or fake media).
+  - Exactly four chapters in order: `01 Problem`, `02 Approach`, `03 Implementation`, `04 Learnings`.
+  - Bottom `Back to Builds` return link (no second Prev / Next bar).
+  - Graceful fallback for invalid/unknown slugs (`Case study not found` + `Back to Builds`).
+  - Honest pending state for the 9 archive projects not yet populated for Stage 8.
+
+### Sample Project Selected
+- `customer-churn-prediction` (`Customer Churn Prediction`, 2026), populated strictly from verified fields in `data.json` with no fabricated metrics, errors, or planned features.
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-DJp7SPa2.css` 34.57 kB, `dist/assets/index-HA5xgJ0P.js` 291.43 kB, built in 1.02s).
+
+### Known Limitations & Missing Content
+- No screenshots or architecture diagrams exist in `public/projects/` for the sample project, so the media section is omitted.
+- Only `customer-churn-prediction` has authored four-chapter content; the other 9 archive entries display their verified header metadata and links with a neutral pending notice until Stage 8.
+- Interactive headless browser click/history/viewport verification was not run in this environment.
+
+### Next Stage
+`Stage 8 — Populate and verify project case studies`
+
+
 
 
 
