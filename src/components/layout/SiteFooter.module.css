@@ -1,27 +1,100 @@
+/* Shared restrained editorial-colophon footer */
+
 .footer {
   width: 100%;
-  background-color: var(--bg);
+  background-color: var(--color-paper);
+  padding-bottom: var(--space-5);
 }
 
-.inner {
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background-color: var(--color-paper);
+  color: var(--color-forest);
+  border-radius: 18px;
+  padding-block: var(--space-5);
+  padding-inline: clamp(1rem, 0.75rem + 1.25vw, 2rem);
+}
+
+.divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: var(--border-width) solid var(--border-subtle);
+}
+
+.mainRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.signature {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-forest);
+  font-optical-sizing: auto;
+}
+
+.endNote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--color-forest);
+  font-optical-sizing: auto;
+}
+
+.metaRow,
+.bottomRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding-block: var(--space-5);
+  gap: var(--space-2) var(--space-4);
 }
 
-.identity {
+.metaText {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--color-moss);
+  font-variant-numeric: tabular-nums;
 }
 
-.note {
-  font-family: var(--font-body);
-  font-size: var(--text-label);
-  color: var(--text-secondary);
+.returnToTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-forest);
+  padding-block: 2px;
+  border-bottom: var(--border-width) solid transparent;
+  transition: var(--transition-color);
+  white-space: nowrap;
+}
+
+.returnToTop:hover {
+  color: var(--color-moss);
+  border-bottom-color: var(--color-moss);
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.returnToTop:hover .arrow {
+  transform: translateY(-2px);
 }

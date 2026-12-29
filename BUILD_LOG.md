@@ -413,6 +413,45 @@ Date: 2026-12-29
 - **Deployment:** Not connected to Vercel (no `.vercel/` or `vercel.json` present). Ready for manual connection/deploy once authenticated; add an SPA rewrite rule in `vercel.json` (`"/(.*)" -> "/index.html"`) so direct client-route refreshes resolve cleanly in production.
 - No Git commit performed (per instructions).
 
+## Refinement — Credentials Ordering & Shared Footer Refactor
+
+Date: 2026-12-29
+
+### Files Changed
+- Modified: `src/data/credentialsContent.ts`, `src/pages/CredentialsPage.tsx`, `src/pages/CredentialsPage.module.css`
+- Modified: `src/components/layout/SiteFooter.tsx`, `src/components/layout/SiteFooter.module.css`
+
+### Summary
+- **Credentials:** Added `issuedAt` / `dateLabel` fields, dynamic descending sort (`01` Machine Learning Specialization / Dec 2026, `02` Aspire Leaders Program / Sep 2026, `03` McKinsey.org Forward Program / Dec 2025), and inline understated `Verify ↗` links beside titles where verified URLs exist.
+- **Footer:** Refactored shared `SiteFooter` to the compact oversized-signature layout on Forest Green (`#193C30`) with Warm Paper (`#F3F0E5`) text, Soft Lime (`#D8EB94`) tagline (`PERSONAL ENGINEERING PUBLICATION`), exact `PM` display signature (no punctuation), keyboard-accessible `BACK TO TOP ↑` button respecting `prefers-reduced-motion`, muted-green divider aligned inside `Container`, and bottom line `© 2026 — MADE WITH INTENTION.`.
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-C35yklPo.css` 42.05 kB, `dist/assets/index-Bf5TpTai.js` 304.19 kB, built in 2.98s).
+- Note: Interactive headless browser visual/focus testing was not run in this environment.
+
+## Refinement — Editorial-Colophon Shared Footer
+
+Date: 2026-12-29
+
+### Files Changed
+- Modified: `src/components/layout/SiteFooter.tsx`, `src/components/layout/SiteFooter.module.css`
+
+### Summary
+- Replaced the oversized Forest Green footer with the restrained editorial-colophon layout on Warm Paper (`#F3F0E5`) with Forest Green (`#193C30`) primary type, Muted Sage/Moss (`#526D5D`) secondary metadata, thin horizontal dividers, and `18px` rounded outer frame inside `Container`.
+- Main row: exact `PM` (no punctuation) in medium Fraunces on the left; `End of page.` in Fraunces Italic on the right.
+- Metadata row: `INDEPENDENTLY MADE · 2026` on the left; accessible `RETURN TO TOP ↑` button on the right respecting `prefers-reduced-motion: reduce`.
+- Bottom row: `PERSONAL ENGINEERING PUBLICATION` on the left; `VOL. 01` on the right.
+
+### Verification
+- `npm run typecheck`: exited 0.
+- `npm run lint`: exited 0.
+- `npm run build`: exited 0 (`dist/index.html` 0.77 kB, `dist/assets/index-tzd2csbL.css` 42.26 kB, `dist/assets/index-CGTbCgk7.js` 304.53 kB, built in 2.03s).
+- Interactive headless browser visual comparison against the reference image was not run in this environment.
+
+
+
 
 
 
